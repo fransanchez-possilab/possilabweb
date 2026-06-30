@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fanaty Soccer App — Possilab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/main.css" />
+<style>
+  :root{
+    --bg:#0d0d0d;
+    --bg-2:#111111;
+    --surface:#171717;
+    --surface-2:#1c1c1c;
+    --line:#262626;
+    --text:#f4f1ec;
+    --muted:#8b857d;
+    --muted-2:#5f5b55;
+    --coral:#61e5c6;
+    --coral-bright:#7ef0d8;
+    --coral-deep:#3cbfa4;
+    --maxw:1180px;
+    --pad:48px;
+    --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+    --body:"Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:"Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--coral);color:#0d0d0d;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+
+  /* ---------- BODY ---------- */
+  .body{padding:96px 0;}
+  .block{margin-bottom:32px;max-width:760px;}
+  .block__title{
+    font-family:var(--sans);font-weight:800;font-size:clamp(26px,3.2vw,38px);
+    letter-spacing:-.01em;line-height:1.05;
+    position:relative;padding-left:22px;margin-bottom:18px;
+  }
+  .block__title::before{
+    content:"";position:absolute;left:0;top:.08em;bottom:.08em;width:5px;
+    background:var(--coral);border-radius:1px;
+  }
+  .block__text{color:#bdb8b0;font-size:18px;line-height:1.72;}
+  .block__text + .block__text{margin-top:16px;}
+  .gap-lg{height:64px;}
+  .gap-xl{height:83px;}
+
+  /* ---------- SHOWCASE ---------- */
+  .showcase{margin-top:8px;}
+  .showcase__cap{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:18px;text-align:center;}
+  .showcase--device{position:relative;padding:26px 0 8px;}
+  .showcase--device::before{
+    content:"";position:absolute;width:62%;height:64%;top:6%;left:19%;
+    background:radial-gradient(closest-side, rgba(97,229,198,.20), transparent 72%);
+    filter:blur(58px);z-index:0;
+  }
+  .showcase--device .showcase__frame{position:relative;z-index:1;max-width:980px;margin:0 auto;overflow:hidden;border:1px solid var(--line);filter:drop-shadow(0 40px 70px rgba(0,0,0,.55));}
+  .showcase--device .showcase__frame img{display:block;width:100%;}
+
+  /* ---------- PROJECT COVER ---------- */
+  .project-cover{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);}
+
+  /* ---------- FEATURE ROWS ---------- */
+  .fanaty-feature{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+    padding:51px 0;border-top:1px solid var(--line);
+  }
+  .fanaty-feature:first-of-type{border-top:none;}
+  .fanaty-feature--flip .fanaty-feature__media{order:2;}
+  .fanaty-feature__copy{max-width:440px;}
+  .fanaty-feature--flip .fanaty-feature__copy{justify-self:end;}
+  .fanaty-feature__idx{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--coral);margin-bottom:18px;}
+  .fanaty-feature__title{
+    font-family:var(--sans);font-weight:800;font-size:clamp(30px,4vw,46px);
+    letter-spacing:-.02em;line-height:1.0;margin-bottom:16px;
+    position:relative;padding-left:22px;
+  }
+  .fanaty-feature__title::before{content:"";position:absolute;left:0;top:.06em;bottom:.06em;width:5px;background:var(--coral);border-radius:1px;}
+  .fanaty-feature__text{color:#bdb8b0;font-size:18px;line-height:1.7;}
+  .fanaty-feature__media{position:relative;display:flex;justify-content:center;}
+  .fanaty-feature__media::before{
+    content:"";position:absolute;width:78%;height:62%;top:14%;left:11%;
+    background:radial-gradient(closest-side, rgba(97,229,198,.32), transparent 70%);
+    filter:blur(38px);z-index:0;
+  }
+  .fanaty-feature__phone{
+    position:relative;z-index:1;width:100%;max-width:330px;height:auto;
+    filter:drop-shadow(0 36px 60px rgba(0,0,0,.6));
+  }
+  .fanaty-feature__phone--wide{max-width:528px;}
+
+  /* ---------- STATS ---------- */
+  .fanaty-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 0;}
+  .fanaty-stat{padding:42px 40px;border-right:1px solid var(--line);}
+  .fanaty-stat:nth-child(2n){border-right:none;}
+  .fanaty-stat:nth-child(-n+2){border-bottom:1px solid var(--line);}
+  .fanaty-stat__num{font-family:var(--sans);font-weight:800;font-size:clamp(46px,5.2vw,64px);letter-spacing:-.03em;line-height:1;color:var(--coral);}
+  .fanaty-stat__label{font-family:var(--sans);font-weight:700;font-size:19px;color:var(--text);margin-top:16px;}
+  .fanaty-stat__desc{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:780px){
+    :root{--pad:24px;}
+    .body{padding:64px 0;}
+    .fanaty-stats{grid-template-columns:1fr 1fr;}
+    .fanaty-stat{padding:30px 22px;border-bottom:1px solid var(--line);}
+    .fanaty-stat:nth-child(2n){border-right:none;}
+    .fanaty-stat:nth-last-child(-n+2){border-bottom:none;}
+    .fanaty-feature{grid-template-columns:1fr;gap:8px;padding:42px 0;}
+    .fanaty-feature--flip .fanaty-feature__media{order:0;}
+    .fanaty-feature__copy{max-width:none;}
+    .fanaty-feature--flip .fanaty-feature__copy{justify-self:start;}
+    .fanaty-feature__media{margin-bottom:24px;}
+    .gap-xl{height:48px;}
+    .gap-lg{height:32px;}
+    .showcase--device{padding:16px 0 8px;}
+  }
+  @media (max-width:480px){
+    .fanaty-stats{grid-template-columns:1fr;}
+    .fanaty-stat{border-right:none;border-bottom:1px solid var(--line);}
+    .fanaty-stat:last-child{border-bottom:none;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="../index.html" class="topbar__logo" aria-label="Possilab — home">
+        <img src="../assets/possilab_logo.svg" alt="Possilab" class="topbar__logo-img">
+      </a>
+      <nav class="topbar__nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../about.html" class="nav-link">About us</a></li>
+          <li><a href="../index.html#services" class="nav-link">Services</a></li>
+          <li><a href="../projects.html" class="nav-link" aria-current="page">Projects</a></li>
+        </ul>
+        <a href="../contact.html" class="btn btn--cta-nav">Contact us</a>
+      </nav>
+      <button class="topbar__burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="project-hero">
+    <div class="project-hero__inner">
+      <a href="../projects.html" class="project-hero__back">← All projects</a>
+      <div class="project-hero__meta">
+        <span>Case Study</span>
+        <span class="dot"></span>
+        <span class="date">March 2025</span>
+      </div>
+      <h1 class="project-hero__title">Fanaty<br>Soccer App</h1>
+      <p class="project-hero__summary">
+        Find and challenge teams near you. Every match is recorded, and your wins count toward
+        the global standings.
+      </p>
+      <div class="project-hero__tags">
+        <span class="work-tag">Product Design</span>
+        <span class="work-tag">Digital</span>
+      </div>
+      <div class="project-cover">
+        <img src="../assets/images/fanaty/fanaty-web-hero.webp" alt="Fanaty Soccer App hero" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BODY ============ -->
+  <section class="body">
+    <div class="wrap">
+
+      <div class="block reveal">
+        <h2 class="block__title">The Challenge</h2>
+        <p class="block__text">
+          Our team focused on identifying key initiatives to drive the product forward: we
+          conducted thorough analysis, brainstorming sessions, and prioritized business impact
+          to deliver an effective MVP.
+        </p>
+      </div>
+
+      <div class="gap-lg"></div>
+
+      <div class="showcase showcase--device reveal">
+        <div class="showcase__frame">
+          <img src="../assets/images/fanaty/fanaty-web-search.png" alt="Fanaty website: Book sport fields near you instantly, with field search by address, sport, time and date" />
+        </div>
+        <p class="showcase__cap">Facility marketing site — live</p>
+      </div>
+
+      <div class="gap-xl"></div>
+
+      <div class="block reveal">
+        <h2 class="block__title">The Approach</h2>
+        <p class="block__text">
+          We focused the team on 3 main initiatives: Video, Ranking and Pickup.
+          Allows users to see their standing based on performance, either on a personal or
+          regional level, and discover active games near you and jump in to play!
+        </p>
+      </div>
+
+      <!-- Feature rows -->
+      <div class="fanaty-feature reveal">
+        <div class="fanaty-feature__media">
+          <img src="../assets/images/fanaty/fanaty-video.png" alt="Fanaty Video screen showing match recordings organized by date and field" class="fanaty-feature__phone fanaty-feature__phone--wide" />
+        </div>
+        <div class="fanaty-feature__copy">
+          <p class="fanaty-feature__idx">01 — Video</p>
+          <h3 class="fanaty-feature__title">Every play,<br>auto-recorded</h3>
+          <p class="fanaty-feature__text">
+            Allows users to watch their games back, turn the best moments into highlights and
+            share them — recordings organized by venue, field and time.
+          </p>
+        </div>
+      </div>
+
+      <div class="fanaty-feature fanaty-feature--flip reveal">
+        <div class="fanaty-feature__media">
+          <img src="../assets/images/fanaty/fanaty-match.png" alt="Fanaty Match Detail screen with result, video and team payment list" class="fanaty-feature__phone fanaty-feature__phone--wide" />
+        </div>
+        <div class="fanaty-feature__copy">
+          <p class="fanaty-feature__idx">02 — Pickup</p>
+          <h3 class="fanaty-feature__title">Discover<br>games near you</h3>
+          <p class="fanaty-feature__text">
+            Discover active games near you and jump in to play. See match details, scores and
+            who's in — book your spot and split the payment with the team in a tap.
+          </p>
+        </div>
+      </div>
+
+      <div class="fanaty-feature reveal">
+        <div class="fanaty-feature__media">
+          <img src="../assets/images/fanaty/fanaty-lifestyle.png" alt="Players celebrating a match with a Fanaty notification on their phone" class="fanaty-feature__phone fanaty-feature__phone--wide" />
+        </div>
+        <div class="fanaty-feature__copy">
+          <p class="fanaty-feature__idx">03 — Ranking</p>
+          <h3 class="fanaty-feature__title">Know where<br>you stand</h3>
+          <p class="fanaty-feature__text">
+            Allows users to see their standing based on performance, either on a personal or
+            regional level — so every player can track progress and stay competitive.
+          </p>
+        </div>
+      </div>
+
+      <div class="gap-xl"></div>
+
+      <div class="block reveal">
+        <h2 class="block__title">The Outcome</h2>
+        <p class="block__text">
+          A focused MVP that turns amateur soccer into shareable content and balanced,
+          easy-to-join games — built to scale from a single highlight to a full community.
+        </p>
+        <p class="block__text">
+          UX/UI added value lies in creating an intuitive, impactful experience. The successful
+          MVP launch highlights a user-centered approach that drives startup growth.
+        </p>
+      </div>
+
+      <div class="block reveal" style="max-width:none;">
+        <div class="fanaty-stats">
+          <div class="fanaty-stat">
+            <div class="fanaty-stat__num" data-count="70000" data-suffix="+">70,000+</div>
+            <div class="fanaty-stat__label">Matches Recorded</div>
+            <div class="fanaty-stat__desc">Games captured by AI-powered cameras</div>
+          </div>
+          <div class="fanaty-stat">
+            <div class="fanaty-stat__num" data-count="250000" data-suffix="+">250,000+</div>
+            <div class="fanaty-stat__label">Highlights Created</div>
+            <div class="fanaty-stat__desc">Best moments from your matches</div>
+          </div>
+          <div class="fanaty-stat">
+            <div class="fanaty-stat__num" data-count="635000" data-suffix="+">635,000+</div>
+            <div class="fanaty-stat__label">Video Views</div>
+            <div class="fanaty-stat__desc">Highlights watched in the app</div>
+          </div>
+          <div class="fanaty-stat">
+            <div class="fanaty-stat__num" data-count="100" data-suffix="+">100+</div>
+            <div class="fanaty-stat__label">Fields</div>
+            <div class="fanaty-stat__desc">Affiliated facilities across the US</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ PROJECT NAV ============ -->
+  <nav class="project-nav" aria-label="Project navigation">
+    <div class="project-nav__inner">
+      <a href="veris.html" class="project-nav__item">
+        <div>
+          <span class="project-nav__label">← Previous</span>
+          Veris Conference
+        </div>
+      </a>
+      <a href="microsoft-security-show.html" class="project-nav__item">
+        <div style="text-align:right;">
+          <span class="project-nav__label">Next →</span>
+          The Security Show
+        </div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <div class="cta__inner">
+      <div class="cta__text">
+        <h2 class="cta__title">Let's turn your idea<br>into something <span class="cta__highlight"><span class="cta__highlight-bg" aria-hidden="true"></span><span class="cta__highlight-text">real.</span></span></h2>
+      </div>
+      <a href="../contact.html" class="btn btn--cta-main">Start a Project</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="../index.html" class="footer__logo"><img src="../assets/possilab_logo.svg" alt="Possilab" class="footer__logo-img"></a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="../privacy.html" class="footer__nav-link">Privacy</a>
+        <a href="../terms.html" class="footer__nav-link">Terms</a>
+        <a href="../about.html" class="footer__nav-link">Studio</a>
+      </nav>
+      <p class="footer__copy">&copy; 2025 Possilab LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <script src="../js/main.js" defer></script>
+  <script>
+    // Scroll reveal
+    const reveals = [...document.querySelectorAll('.reveal')];
+    const forceShow = el => { el.style.transition='none'; el.style.opacity='1'; el.style.transform='none'; };
+    reveals.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.95 && r.bottom > 0) forceShow(el);
+    });
+    if ('IntersectionObserver' in window){
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(el => { if (el.style.opacity !== '1') io.observe(el); });
+    }
+    setTimeout(() => {
+      const s = document.createElement('style');
+      s.textContent = '.reveal{opacity:1!important;transform:none!important;transition:none!important;}';
+      document.head.appendChild(s);
+    }, 1000);
+
+    // Count-up for stats
+    const fmt = n => n.toLocaleString('en-US');
+    function countUp(el){
+      const target = +el.dataset.count, suffix = el.dataset.suffix || '';
+      const dur = 1500, t0 = performance.now();
+      function step(now){
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(Math.round(target * eased)) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    const nums = [...document.querySelectorAll('.fanaty-stat__num[data-count]')];
+    if (nums.length){
+      if ('IntersectionObserver' in window){
+        const co = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting){ countUp(e.target); co.unobserve(e.target); } });
+        }, { threshold: 0.5 });
+        nums.forEach(n => co.observe(n));
+      } else {
+        nums.forEach(countUp);
+      }
+    }
+  </script>
+</body>
+</html>

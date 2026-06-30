@@ -1,0 +1,106 @@
+/* ============================================
+   CTA
+   ============================================ */
+
+.cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+
+  background-image: url('../../assets/images/cta-bg.webp?v=2');
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.cta__inner {
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 64px) var(--section-px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 60px);
+}
+
+.cta__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.cta__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-cta);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: clamp(-1.5px, -0.12vw, -1px);
+  color: #000;
+}
+
+/* Highlight "REAL." */
+.cta__highlight {
+  display: inline;
+  position: relative;
+  padding: 2px 8px;
+  color: #000;
+}
+
+.cta__highlight-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #61e5c6;
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 0;
+}
+
+.cta__highlight-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* Botón */
+.btn--cta-main {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background-color: #000;
+  color: #fff;
+  padding: clamp(18px, 2vw, 24px) clamp(32px, 5vw, 64px);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn--cta-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px #fff, 0 0 0 1.5px #fff;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* iOS no soporta bien background-attachment: fixed */
+@media (max-width: 900px), (hover: none) {
+  .cta {
+    background-attachment: scroll;
+  }
+}
+
+/* Tablet: apila */
+@media (max-width: 760px) {
+  .cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(24px, 4vw, 32px);
+  }
+  .btn--cta-main {
+    width: 100%;
+    justify-content: center;
+  }
+}

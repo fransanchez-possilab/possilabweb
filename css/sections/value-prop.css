@@ -1,0 +1,120 @@
+/* ============================================
+   VALUE PROP
+   ============================================ */
+
+.value-prop {
+  background-color: var(--color-bg-section);
+  padding: var(--section-py) 0;
+}
+
+.value-prop__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--section-px);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: var(--gap-grid-lg);
+}
+
+/* ---------- COLUMNA IZQUIERDA ---------- */
+
+.value-prop__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.value-prop__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: clamp(-1px, -0.1vw, -0.5px);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.value-prop__body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 420px;
+}
+
+/* ---------- CARD ---------- */
+
+.value-prop__card {
+  background-color: var(--color-surface-dark);
+  padding: clamp(28px, 3.5vw, 48px) clamp(24px, 3.3vw, 44px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
+  position: relative;
+}
+
+/* ---------- FEATURE ---------- */
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.feature__icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.feature__icon img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+}
+
+.feature__title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.feature__desc {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1vw, 15px);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Tablet: apila texto sobre card */
+@media (max-width: 900px) {
+  .value-prop__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 48px);
+  }
+  .value-prop__body {
+    max-width: 620px;
+  }
+}
+
+/* Mobile: features 1 columna */
+@media (max-width: 520px) {
+  .value-prop__card {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Security Show | Microsoft — Advanced remote production and high-end post-production for Microsoft's cybersecurity podcast series by Possilab." />
+  <title>The Security Show — Microsoft | Possilab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    :root{
+      --bg:#0d0d0d;
+      --bg-2:#111111;
+      --surface:#171717;
+      --surface-2:#1c1c1c;
+      --line:#262626;
+      --text:#f4f1ec;
+      --muted:#8b857d;
+      --coral:#61e5c6;
+      --maxw:1180px;
+      --pad:48px;
+      --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+      --body:"Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+      --mono:"Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:var(--body);
+      font-size:17px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none;}
+    ::selection{background:var(--coral);color:#0d0d0d;}
+
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+
+    /* ---------- BODY ---------- */
+    .body{padding:96px 0;}
+    .block{margin-bottom:32px;max-width:760px;}
+    .block__title{
+      font-family:var(--sans);font-weight:800;font-size:clamp(26px,3.2vw,38px);
+      letter-spacing:-.01em;line-height:1.05;
+      position:relative;padding-left:22px;margin-bottom:18px;
+    }
+    .block__title::before{
+      content:"";position:absolute;left:0;top:.08em;bottom:.08em;width:5px;
+      background:var(--coral);border-radius:1px;
+    }
+    .block__text{color:#bdb8b0;font-size:18px;line-height:1.72;}
+    .block__text + .block__text{margin-top:16px;}
+    .gap-lg{height:64px;}
+    .gap-xl{height:83px;}
+
+    /* ---------- VIDEO COVER ---------- */
+    .video-cover{
+      margin-top:clamp(40px,5vw,64px);
+      position:relative;
+      padding:56.25% 0 0 0;
+      border:1px solid var(--line);
+      overflow:hidden;
+    }
+    .video-cover__yt{position:absolute;inset:0;display:block;text-decoration:none;}
+    .video-cover__yt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.16,1,.3,1);}
+    .video-cover__yt:hover img{transform:scale(1.03);}
+    .video-cover__play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+    .video-cover__play svg{width:72px;height:52px;transition:transform .25s ease;}
+    .video-cover__yt:hover .video-cover__play svg{transform:scale(1.1);}
+
+    /* ---------- REVEAL ---------- */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+    .reveal.in{opacity:1;transform:none;}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:780px){
+      :root{--pad:24px;}
+      .body{padding:64px 0;}
+      .gap-xl{height:48px;}
+      .gap-lg{height:32px;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="../index.html" class="topbar__logo" aria-label="Possilab — home">
+        <img src="../assets/possilab_logo.svg" alt="Possilab" class="topbar__logo-img">
+      </a>
+      <nav class="topbar__nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../about.html" class="nav-link">About us</a></li>
+          <li><a href="../index.html#services" class="nav-link">Services</a></li>
+          <li><a href="../projects.html" class="nav-link" aria-current="page">Projects</a></li>
+        </ul>
+        <a href="../contact.html" class="btn btn--cta-nav">Contact us</a>
+      </nav>
+      <button class="topbar__burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="project-hero">
+    <div class="project-hero__inner">
+      <a href="../projects.html" class="project-hero__back">← All projects</a>
+      <div class="project-hero__meta">
+        <span>Case Study</span>
+        <span class="dot"></span>
+        <span>Microsoft</span>
+        <span class="dot"></span>
+        <span class="date">2020</span>
+      </div>
+      <h1 class="project-hero__title">The Security<br>Show</h1>
+      <p class="project-hero__summary">
+        Remote Innovation under Lockdown: Advanced remote production and high-end post-production for Microsoft's cybersecurity podcast series.
+      </p>
+      <div class="project-hero__tags">
+        <span class="work-tag">Video Production</span>
+        <span class="work-tag">Post-Production</span>
+        <span class="work-tag">Motion Graphics</span>
+      </div>
+
+      <div class="video-cover">
+        <a href="https://www.youtube.com/watch?v=pWbQnTpp3qk" target="_blank" rel="noopener noreferrer" class="video-cover__yt" aria-label="Watch The Security Show on YouTube">
+          <img src="https://img.youtube.com/vi/pWbQnTpp3qk/maxresdefault.jpg" alt="The Security Show | Microsoft — Watch on YouTube">
+          <span class="video-cover__play" aria-hidden="true">
+            <svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg">
+              <path d="M66.5 7.7C65.7 4.8 63.6 2.6 60.7 1.8 55.8 0 34 0 34 0S12.2 0 7.3 1.8C4.4 2.6 2.3 4.8 1.5 7.7 0 12.6 0 24 0 24s0 11.4 1.5 16.3c.8 2.9 2.9 5.1 5.8 5.9C12.2 48 34 48 34 48s21.8 0 26.7-1.8c2.9-.8 5-3 5.8-5.9C68 35.4 68 24 68 24S68 12.6 66.5 7.7z" fill="rgba(0,0,0,.72)"/>
+              <path d="M27 14l20 10-20 10V14z" fill="#fff"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BODY ============ -->
+  <section class="body">
+    <div class="wrap">
+
+      <div class="block reveal">
+        <h2 class="block__title">How We Made It Happen</h2>
+        <p class="block__text">
+          This project involved the end-to-end production of a multi-episode podcast series featuring interviews with leading experts in the cybersecurity industry. Executed at the height of the 2020 pandemic, our primary challenge was the total inability to host guests in-studio. To overcome this, we spearheaded the remote creative direction and technical coordination, ensuring pristine recording quality despite severe logistical constraints.
+        </p>
+        <p class="block__text">
+          Our post-production workflow was highly technical; we utilized advanced masking and rotoscoping to seamlessly blend remote interviewees into the hosts' physical studio environment, crafting a unified and organic visual narrative. Additionally, our team handled the complete audio engineering, precise color grading, and the custom design of all motion graphics—including the intro, outro, and animated lower thirds. As our first large-scale production of this magnitude, we successfully delivered a premium, broadcast-ready product that fully met Microsoft's rigorous quality standards.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ PROJECT NAV ============ -->
+  <nav class="project-nav" aria-label="Project navigation">
+    <div class="project-nav__inner">
+      <a href="fanaty.html" class="project-nav__item">
+        <div>
+          <span class="project-nav__label">← Previous</span>
+          Fanaty Soccer App
+        </div>
+      </a>
+      <a href="cookunity.html" class="project-nav__item">
+        <div style="text-align:right;">
+          <span class="project-nav__label">Next →</span>
+          CookUnity Chef Portal
+        </div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <div class="cta__inner">
+      <div class="cta__text">
+        <h2 class="cta__title">Let's turn your idea<br>into something <span class="cta__highlight"><span class="cta__highlight-bg" aria-hidden="true"></span><span class="cta__highlight-text">real.</span></span></h2>
+      </div>
+      <a href="../contact.html" class="btn btn--cta-main">Start a Project</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="../index.html" class="footer__logo"><img src="../assets/possilab_logo.svg" alt="Possilab" class="footer__logo-img"></a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="../privacy.html" class="footer__nav-link">Privacy</a>
+        <a href="../terms.html" class="footer__nav-link">Terms</a>
+        <a href="../about.html" class="footer__nav-link">Studio</a>
+      </nav>
+      <p class="footer__copy">&copy; 2025 Possilab LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <script src="../js/main.js" defer></script>
+  <script>
+    // Scroll reveal
+    const reveals = [...document.querySelectorAll('.reveal')];
+    const forceShow = el => { el.style.transition='none'; el.style.opacity='1'; el.style.transform='none'; };
+    reveals.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.95 && r.bottom > 0) forceShow(el);
+    });
+    if ('IntersectionObserver' in window){
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(el => { if (el.style.opacity !== '1') io.observe(el); });
+    }
+    setTimeout(() => {
+      const s = document.createElement('style');
+      s.textContent = '.reveal{opacity:1!important;transform:none!important;transition:none!important;}';
+      document.head.appendChild(s);
+    }, 1000);
+  </script>
+</body>
+</html>

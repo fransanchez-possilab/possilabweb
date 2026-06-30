@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Possilab — Selected projects and portfolio." />
+  <title>Projects — Possilab</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="index.html" class="topbar__logo" aria-label="Possilab — home">
+        <img src="assets/possilab_logo.svg" alt="Possilab" class="topbar__logo-img">
+      </a>
+      <nav class="topbar__nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="about.html" class="nav-link">About us</a></li>
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="projects.html" class="nav-link" aria-current="page">Projects</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn--cta-nav">Contact us</a>
+      </nav>
+      <button class="topbar__burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <span class="page-hero__eyebrow">Selected work</span>
+      <h1 class="page-hero__title">A portfolio<br>of <span class="accent">moments.</span></h1>
+      <p class="page-hero__lead">
+        Brand systems, event design, motion and video for launches, conferences and digital
+        activations. A curated selection of what we've shipped for teams that couldn't wait.
+      </p>
+    </div>
+  </section>
+
+  <section class="portfolio">
+    <div class="portfolio__inner">
+
+      <!-- Filtros ocultos temporalmente: reactivar cuando haya más proyectos -->
+      <!--
+      <div class="portfolio__filters" role="tablist" aria-label="Filter projects">
+        <button class="filter-chip is-active" type="button">All</button>
+        <button class="filter-chip" type="button">Branding</button>
+        <button class="filter-chip" type="button">Motion &amp; Video</button>
+        <button class="filter-chip" type="button">Event Design</button>
+        <button class="filter-chip" type="button">Digital</button>
+      </div>
+      -->
+
+      <!--
+        HOW TO ADD A NEW PROJECT
+        ========================
+        1. Copy the <a> block below and paste it before the closing </div> of portfolio__grid.
+        2. Fill in:
+           - href          → path to the case study page (e.g. projects/myproject.html)
+           - work-card--X  → unique modifier class (used for card-level CSS overrides if needed)
+           - img src       → cover image inside assets/images/<project>/
+           - alt           → descriptive alt text
+           - work-card__name / work-card__date → project title and date
+           - work-tag spans → discipline tags (match existing filter chips or add a new chip above)
+        3. Create the case study file at projects/myproject.html using cookunity.html as template.
+
+        TEMPLATE:
+        <a href="projects/SLUG.html" class="work-card work-card--SLUG">
+          <div class="work-card__image">
+            <img src="assets/images/SLUG/SLUG-cover.jpg" alt="PROJECT NAME" class="work-card__image-placeholder" loading="lazy">
+          </div>
+          <div class="work-card__info">
+            <div class="work-card__text">
+              <h3 class="work-card__name">PROJECT NAME</h3>
+              <p class="work-card__date">MONTH YEAR</p>
+            </div>
+            <div class="work-card__tags">
+              <span class="work-tag">TAG 1</span>
+              <span class="work-tag">TAG 2</span>
+            </div>
+          </div>
+        </a>
+      -->
+
+      <div class="portfolio__grid">
+
+        <a href="projects/cookunity.html" class="work-card work-card--cookunity">
+          <div class="work-card__image">
+            <img src="assets/images/cookunity/cu-cover.jpg" alt="CookUnity Chef Portal" class="work-card__image-placeholder" loading="lazy">
+          </div>
+          <div class="work-card__info">
+            <div class="work-card__text">
+              <h3 class="work-card__name">CookUnity Chef Portal</h3>
+              <p class="work-card__date">2026</p>
+            </div>
+            <div class="work-card__tags">
+              <span class="work-tag">UX Research</span>
+              <span class="work-tag">Product Design</span>
+              <span class="work-tag">Design System</span>
+              <span class="work-tag">SaaS Dashboard</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="projects/veris.html" class="work-card work-card--veris">
+          <div class="work-card__image">
+            <img src="assets/images/veris_project.webp" alt="Veris Conference" class="work-card__image-placeholder" loading="lazy">
+          </div>
+          <div class="work-card__info">
+            <div class="work-card__text">
+              <h3 class="work-card__name">Veris Conference</h3>
+              <p class="work-card__date">March 2026</p>
+            </div>
+            <div class="work-card__tags">
+              <span class="work-tag">Branding</span>
+              <span class="work-tag">Event Design</span>
+              <span class="work-tag">Motion &amp; Video</span>
+              <span class="work-tag">Digital Content</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="projects/fanaty.html" class="work-card work-card--fanaty">
+          <div class="work-card__image">
+            <img src="assets/images/fanaty/fanaty-dashboard.png" alt="Fanaty Soccer App" class="work-card__image-placeholder" loading="lazy">
+          </div>
+          <div class="work-card__info">
+            <div class="work-card__text">
+              <h3 class="work-card__name">Fanaty Soccer App</h3>
+              <p class="work-card__date">March 2025</p>
+            </div>
+            <div class="work-card__tags">
+              <span class="work-tag">Product Design</span>
+              <span class="work-tag">Digital</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="projects/microsoft-security-show.html" class="work-card work-card--security-show">
+          <div class="work-card__image">
+            <img src="assets/images/thesecurityshow_02.webp" alt="The Security Show — Microsoft" class="work-card__image-placeholder" loading="lazy">
+          </div>
+          <div class="work-card__info">
+            <div class="work-card__text">
+              <h3 class="work-card__name">The Security Show</h3>
+              <p class="work-card__date">2020</p>
+            </div>
+            <div class="work-card__tags">
+              <span class="work-tag">Video Production</span>
+              <span class="work-tag">Post-Production</span>
+              <span class="work-tag">Motion Graphics</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta__inner">
+      <div class="cta__text">
+        <h2 class="cta__title">Let's turn your idea<br>into something <span class="cta__highlight"><span class="cta__highlight-bg" aria-hidden="true"></span><span class="cta__highlight-text">real.</span></span></h2>
+      </div>
+      <a href="contact.html" class="btn btn--cta-main">Start a Project</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="index.html" class="footer__logo"><img src="assets/possilab_logo.svg" alt="Possilab" class="footer__logo-img"></a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="privacy.html" class="footer__nav-link">Privacy</a>
+        <a href="terms.html" class="footer__nav-link">Terms</a>
+        <a href="about.html" class="footer__nav-link">Studio</a>
+      </nav>
+      <p class="footer__copy">&copy; 2025 Possilab LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

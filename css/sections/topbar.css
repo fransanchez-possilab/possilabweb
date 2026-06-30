@@ -1,0 +1,186 @@
+/* ============================================
+   TOPBAR
+   ============================================ */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  background-color: var(--color-bg);
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  transition: border-color var(--duration-base) var(--ease-out),
+              backdrop-filter var(--duration-base) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+.topbar.is-scrolled {
+  border-bottom-color: rgba(119, 117, 117, 0.15);
+  backdrop-filter: blur(12px);
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.topbar__inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 18px var(--section-px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+/* Logo */
+.topbar__logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.topbar__logo-img {
+  height: clamp(22px, 2.5vw, 32px);
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+/* Nav */
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 40px);
+}
+
+.nav-link {
+  font-family: var(--font-nav);
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  transition: color var(--duration-fast) var(--ease-out);
+  position: relative;
+  padding: 6px 0;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Mobile burger */
+.topbar__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.topbar__burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text-primary);
+  transition: transform var(--duration-base) var(--ease-out),
+              opacity var(--duration-fast) var(--ease-out);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Activa el burger antes: a ≤900px el nav completo se siente apretado */
+@media (max-width: 900px) {
+  .topbar__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--space-8);
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.97);
+    padding: 40px clamp(20px, 5vw, 40px);
+    transform: translateX(100%);
+    transition: transform 0.3s var(--ease-out);
+    z-index: calc(var(--z-topbar) + 10);
+    overflow-y: auto;
+    visibility: hidden;
+  }
+
+  .topbar__nav.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+    width: 100%;
+  }
+
+  .nav-link {
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    padding: 8px 0;
+  }
+
+  .btn--cta-nav {
+    margin-top: 16px;
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
+    font-size: 14px;
+  }
+
+  .topbar__burger {
+    display: flex;
+  }
+
+  /* Burger → X */
+  .topbar__burger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+  .topbar__burger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .topbar__burger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  /* Bloquea scroll del body cuando el menu está abierto */
+  body:has(.topbar__nav.is-open) {
+    overflow: hidden;
+  }
+}
+
+/* Muy pequeño */
+@media (max-width: 380px) {
+  .topbar__inner {
+    gap: var(--space-3);
+  }
+}

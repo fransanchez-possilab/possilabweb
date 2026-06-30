@@ -1,0 +1,194 @@
+/* ============================================
+   Base styles
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  overflow-x: clip;
+}
+
+/* Custom cursor solo cuando hay hover real (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
+/* En touch / coarse pointers: cursor nativo */
+@media (hover: none), (pointer: coarse) {
+  body, *, *::before, *::after {
+    cursor: auto !important;
+  }
+}
+
+/* Focus ring consistente */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Selección */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-accent);
+  transition: background-color 0.2s, opacity 0.3s;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(97, 229, 198, 0.6);
+  transition: width 0.3s, height 0.3s, border-color 0.2s, opacity 0.3s;
+}
+
+body.cursor-hover .cursor-ring {
+  width: 56px;
+  height: 56px;
+  border-color: var(--color-accent);
+}
+
+/* Dark cursor — sobre zonas claras */
+body.cursor--dark .cursor-dot {
+  background-color: #000;
+}
+body.cursor--dark .cursor-ring {
+  border-color: rgba(0, 0, 0, 0.5);
+}
+body.cursor--dark.cursor-hover .cursor-ring {
+  border-color: #000;
+}
+
+/* Ocultar custom cursor en touch */
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 0;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.4;
+  letter-spacing: -0.6px;
+  text-align: center;
+  min-height: 48px;                /* touch target */
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+  will-change: transform;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Primary — BOOK A CALL */
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+  padding: clamp(14px, 1.6vw, 20.5px) clamp(24px, 3vw, 40px);
+}
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px #fff, 0 0 0 1.5px #fff;
+}
+
+/* Secondary — VIEW WORK */
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  padding: clamp(13px, 1.55vw, 19.5px) clamp(23px, 2.95vw, 39px);
+  border: 1px solid rgba(240, 239, 233, 0.20);
+}
+.btn--secondary:hover {
+  transform: translateY(-2px);
+  border-color: #fff;
+  box-shadow: 0 0 0 0.5px #fff;
+}
+
+/* ============================================
+   BLINKING DOT
+   ============================================ */
+
+.btn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+  animation: dot-blink 2s ease infinite;
+}
+
+@keyframes dot-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* CTA del navbar */
+.btn--cta-nav {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  padding: 14px 28px;
+  min-width: unset;
+  min-height: 44px;
+  border: 1px solid rgba(240, 239, 233, 0.13);
+}
+.btn--cta-nav:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.03);
+  transform: none;
+}

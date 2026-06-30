@@ -1,0 +1,83 @@
+/* ============================================
+   Design tokens — Possilab
+   Extraídos del Figma "possilab-2026"
+   ============================================ */
+
+:root {
+  /* ---------- COLORS ---------- */
+  --color-bg:              #000000;      /* fondo general del site */
+  --color-bg-hero:         #0E0E0E;      /* fondo de la sección hero */
+  --color-bg-section:      #131313;      /* fondo de secciones alternadas */
+  --color-surface-dark:    #201F1F;      /* superficies oscuras secundarias */
+
+  --color-text-primary:    #FFFFFF;      /* texto principal sobre oscuro */
+  --color-text-secondary:  #ADADAA;      /* texto secundario / párrafos */
+  --color-text-on-accent:  #000000;      /* texto sobre fondos de acento */
+
+  --color-accent:          #61e5c6;      /* celeste — highlight, botones primarios */
+  --color-accent-cta:      #61e5c6;      /* celeste */
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --font-display:  'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body:     'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-nav:      'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-ui:       'Work Sans', system-ui, -apple-system, sans-serif;
+
+  /* ---------- SPACING (static) ---------- */
+  --space-2:   0.5rem;   /* 8px  */
+  --space-3:   0.75rem;  /* 12px */
+  --space-4:   1rem;     /* 16px */
+  --space-5:   1.25rem;  /* 20px */
+  --space-6:   1.5rem;   /* 24px */
+  --space-8:   2rem;     /* 32px */
+  --space-10:  2.5rem;   /* 40px */
+  --space-12:  3rem;     /* 48px */
+  --space-16:  4rem;     /* 64px */
+  --space-20:  5rem;     /* 80px */
+  --space-24:  6rem;     /* 96px */
+
+  /* ---------- FLUID SPACING ----------
+     Se escalan suavemente entre 360px y 1440px de viewport.
+     Evitan saltos bruscos entre breakpoints. */
+  --section-px:        clamp(20px, 5vw, 90px);      /* padding horizontal secciones */
+  --section-py:        clamp(56px, 8vw, 100px);      /* padding vertical secciones */
+  --section-py-lg:     clamp(64px, 9vw, 120px);      /* padding vertical hero/process */
+  --gap-grid:          clamp(16px, 2.5vw, 40px);
+  --gap-grid-lg:       clamp(24px, 4vw, 60px);
+
+  /* ---------- FLUID TYPE ----------
+     Escalas fluidas. min → preferred → max. */
+  --fs-h1-line:        clamp(40px, 8vw, 75px);       /* hero title */
+  --fs-h2:             clamp(36px, 5.2vw, 60px);     /* section headings */
+  --fs-h3:             clamp(18px, 1.5vw, 20px);     /* card titles */
+  --fs-body-lg:        clamp(17px, 1.8vw, 24px);     /* hero description */
+  --fs-body:           clamp(15px, 1.2vw, 18px);     /* párrafos */
+  --fs-body-sm:        clamp(14px, 1vw, 16px);
+  --fs-num:            clamp(34px, 4.2vw, 48px);     /* process numbers */
+  --fs-cta:            clamp(32px, 4.6vw, 50px);     /* cta title */
+
+  /* ---------- RADII ---------- */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+
+  /* ---------- LAYOUT ---------- */
+  --container-max:   1280px;     /* ancho del artboard del Figma */
+  --topbar-height:   80px;
+
+  /* ---------- Z-INDEX ---------- */
+  --z-topbar:     100;
+  --z-overlay:    200;
+
+  /* ---------- TRANSITIONS ---------- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:   180ms;
+  --duration-base:   260ms;
+}
+
+/* Topbar más compacto en móvil para ganar espacio */
+@media (max-width: 600px) {
+  :root {
+    --topbar-height: 64px;
+  }
+}

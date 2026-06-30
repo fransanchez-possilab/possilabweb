@@ -1,0 +1,78 @@
+/* ============================================
+   TICKER — marquee infinito
+   ============================================ */
+
+.ticker {
+  width: 100%;
+  background-color: var(--color-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  padding: clamp(10px, 1.2vw, 14px) 0;
+  position: relative;
+}
+
+/* Fade edges */
+.ticker::before,
+.ticker::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(48px, 10vw, 120px);
+  z-index: 2;
+  pointer-events: none;
+}
+.ticker::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg), transparent);
+}
+.ticker::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg), transparent);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.ticker__group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  padding-right: 0;
+}
+
+.ticker__item {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 400;
+  line-height: 110%;
+  color: #61e5c6;
+  white-space: nowrap;
+  padding: 0 clamp(12px, 1.6vw, 20px);
+}
+
+.ticker__dot {
+  color: #61e5c6;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 110%;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-16.6667%); }
+}
+
+/* En móvil: velocidad ligeramente más rápida por menor ancho */
+@media (max-width: 600px) {
+  .ticker__track {
+    animation-duration: 22s;
+  }
+}

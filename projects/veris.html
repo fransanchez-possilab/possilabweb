@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Veris Conference 2026 — AI-driven visual identity and live-event branding by Possilab. Sold-out in weeks." />
+  <title>Veris Conference 2026 — Possilab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    :root{
+      --bg:#0d0d0d;
+      --bg-2:#111111;
+      --surface:#171717;
+      --surface-2:#1c1c1c;
+      --line:#262626;
+      --text:#f4f1ec;
+      --muted:#8b857d;
+      --coral:#61e5c6;
+      --maxw:1180px;
+      --pad:48px;
+      --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+      --body:"Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+      --mono:"Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:var(--body);
+      font-size:17px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none;}
+    ::selection{background:var(--coral);color:#0d0d0d;}
+
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+
+    /* ---------- BODY ---------- */
+    .body{padding:96px 0;}
+    .block{margin-bottom:32px;max-width:760px;}
+    .block__title{
+      font-family:var(--sans);font-weight:800;font-size:clamp(26px,3.2vw,38px);
+      letter-spacing:-.01em;line-height:1.05;
+      position:relative;padding-left:22px;margin-bottom:18px;
+    }
+    .block__title::before{
+      content:"";position:absolute;left:0;top:.08em;bottom:.08em;width:5px;
+      background:var(--coral);border-radius:1px;
+    }
+    .block__text{color:#bdb8b0;font-size:18px;line-height:1.72;}
+    .block__text + .block__text{margin-top:16px;}
+    .gap-lg{height:64px;}
+    .gap-xl{height:83px;}
+
+    /* ---------- SHOWCASE ---------- */
+    .showcase{margin-top:8px;}
+    .showcase__cap{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:18px;text-align:center;}
+    .showcase--device{position:relative;padding:30px 0 8px;}
+    .showcase--device .showcase__frame{position:relative;z-index:1;overflow:hidden;border:1px solid var(--line);}
+    .showcase--device .showcase__frame img{display:block;width:100%;}
+
+    /* ---------- VIDEO COVER ---------- */
+    .video-cover{
+      margin-top:clamp(40px,5vw,64px);
+      position:relative;
+      padding:56.25% 0 0 0;
+      border:1px solid var(--line);
+      overflow:hidden;
+    }
+    .video-cover iframe{position:absolute;top:0;left:0;width:100%;height:100%;}
+    .video-cover__overlay{position:absolute;inset:0;z-index:1;cursor:none;}
+
+    /* ---------- REVEAL ---------- */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+    .reveal.in{opacity:1;transform:none;}
+
+    /* ---------- PHOTO GRID ---------- */
+    .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .photo-grid img{display:block;width:100%;height:auto;border:1px solid var(--line);clip-path:inset(2px);}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:780px){
+      :root{--pad:24px;}
+      .body{padding:64px 0;}
+      .photo-grid{grid-template-columns:1fr;gap:12px;}
+      .gap-xl{height:48px;}
+      .gap-lg{height:32px;}
+      .showcase--device{padding:16px 0 8px;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="../index.html" class="topbar__logo" aria-label="Possilab — home">
+        <img src="../assets/possilab_logo.svg" alt="Possilab" class="topbar__logo-img">
+      </a>
+      <nav class="topbar__nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../about.html" class="nav-link">About us</a></li>
+          <li><a href="../index.html#services" class="nav-link">Services</a></li>
+          <li><a href="../projects.html" class="nav-link" aria-current="page">Projects</a></li>
+        </ul>
+        <a href="../contact.html" class="btn btn--cta-nav">Contact us</a>
+      </nav>
+      <button class="topbar__burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="project-hero">
+    <div class="project-hero__inner">
+      <a href="../projects.html" class="project-hero__back">← All projects</a>
+      <div class="project-hero__meta">
+        <span>Case Study</span>
+        <span class="dot"></span>
+        <span class="date">March 2026</span>
+      </div>
+      <h1 class="project-hero__title">Veris<br>Conference</h1>
+      <p class="project-hero__summary">
+        A refined visual identity and comprehensive live-event branding package for a
+        high-profile conference, leveraging AI-driven motion design to elevate the attendee
+        experience and drive a record-breaking sold-out event.
+      </p>
+      <div class="project-hero__tags">
+        <span class="work-tag">Branding</span>
+        <span class="work-tag">Event Design</span>
+        <span class="work-tag">Motion &amp; Video</span>
+        <span class="work-tag">Digital Content</span>
+      </div>
+
+      <div class="video-cover">
+        <iframe id="veris-player" src="https://player.vimeo.com/video/1198509233?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="VERIS CONFERENCE TRAILER"></iframe>
+        <div id="vimeo-overlay" class="video-cover__overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BODY ============ -->
+  <section class="body">
+    <div class="wrap">
+
+      <div class="block reveal">
+        <h2 class="block__title">The Challenge</h2>
+        <p class="block__text">
+          Following the success of the 2025 edition — where we built the brand from scratch
+          and engineered a complex 5-screen stage setup — the client commissioned us to lead
+          the visual identity for VERIS Conference 2026. The creative hurdle was two-fold:
+          we needed to evolve the established brand into an even more sophisticated concept
+          while delivering high-end marketing collateral under an aggressive timeline. The
+          restrictions required us to pivot our strategy, moving away from multi-screen
+          technical complexity to focus intensely on creating a deeply curated, intimate,
+          and premium onsite experience for attendees.
+        </p>
+      </div>
+
+      <div class="gap-lg"></div>
+
+      <div class="showcase showcase--device reveal">
+        <div class="showcase__frame">
+          <img src="../assets/images/veris_img_01.webp" alt="Veris Conference 2026 key visual" />
+        </div>
+        <p class="showcase__cap">Veris Conference 2026 · Key visual</p>
+      </div>
+
+      <div class="gap-xl"></div>
+
+      <div class="block reveal">
+        <h2 class="block__title">The Approach</h2>
+        <p class="block__text">
+          Our strategic solution shifted the focus toward a hyper-personalized attendee
+          journey. To generate immediate market hype, we engineered an AI-powered pre-teaser
+          video produced at record speed. For the event itself, we designed bespoke,
+          cinematic visual introductions tailored to each individual keynote speaker,
+          ensuring every session transition felt unique, impactful, and high-concept. This
+          dynamic motion system was seamlessly integrated across all digital touchpoints,
+          presentation templates, and physical environmental signage, creating a cohesive,
+          upscale atmosphere that mirrored the conference's prestigious reputation.
+        </p>
+      </div>
+
+      <div class="gap-lg"></div>
+
+      <div class="showcase showcase--device reveal">
+        <div class="showcase__frame">
+          <img src="../assets/images/veris_img_02.webp" alt="Veris Conference 2026 event branding" />
+        </div>
+        <p class="showcase__cap">Veris Conference 2026 · Event branding</p>
+      </div>
+
+      <div class="gap-xl"></div>
+
+      <div class="block reveal">
+        <h2 class="block__title">The Outcome</h2>
+        <p class="block__text">
+          The strategic evolution of the brand delivered outstanding business metrics and
+          commercial impact. Powered by our high-impact launch content and the stellar
+          reputation built the previous year, the event achieved a total sell-out within the
+          very first weeks of promotion, long before the full agenda was even announced.
+          This project solidifies our long-term partnership with VERIS and underscores our
+          ability to scale an event brand, optimize production timelines through emerging
+          tech, and drive tangible commercial success through strategic design.
+        </p>
+      </div>
+
+      <div class="gap-xl"></div>
+
+      <div class="photo-grid reveal">
+        <img src="../assets/images/veris_conf_01.webp" alt="Veris Conference 2026 — event photography 01" />
+        <img src="../assets/images/veris_conf_02.webp" alt="Veris Conference 2026 — event photography 02" />
+        <img src="../assets/images/veris_conf_03.webp" alt="Veris Conference 2026 — event photography 03" />
+        <img src="../assets/images/veris_conf_04.webp" alt="Veris Conference 2026 — event photography 04" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ PROJECT NAV ============ -->
+  <nav class="project-nav" aria-label="Project navigation">
+    <div class="project-nav__inner">
+      <a href="cookunity.html" class="project-nav__item">
+        <div>
+          <span class="project-nav__label">← Previous</span>
+          CookUnity Chef Portal
+        </div>
+      </a>
+      <a href="fanaty.html" class="project-nav__item">
+        <div style="text-align:right;">
+          <span class="project-nav__label">Next →</span>
+          Fanaty Soccer App
+        </div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <div class="cta__inner">
+      <div class="cta__text">
+        <h2 class="cta__title">Let's turn your idea<br>into something <span class="cta__highlight"><span class="cta__highlight-bg" aria-hidden="true"></span><span class="cta__highlight-text">real.</span></span></h2>
+      </div>
+      <a href="../contact.html" class="btn btn--cta-main">Start a Project</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="../index.html" class="footer__logo"><img src="../assets/possilab_logo.svg" alt="Possilab" class="footer__logo-img"></a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="../privacy.html" class="footer__nav-link">Privacy</a>
+        <a href="../terms.html" class="footer__nav-link">Terms</a>
+        <a href="../about.html" class="footer__nav-link">Studio</a>
+      </nav>
+      <p class="footer__copy">&copy; 2025 Possilab LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <script src="https://player.vimeo.com/api/player.js"></script>
+  <script src="../js/main.js" defer></script>
+  <script>
+    // Vimeo overlay
+    window.addEventListener('load', function () {
+      var overlay = document.getElementById('vimeo-overlay');
+      var iframe  = document.getElementById('veris-player');
+      if (!overlay || !iframe || typeof Vimeo === 'undefined') return;
+      var player = new Vimeo.Player(iframe);
+      overlay.addEventListener('click', function () {
+        player.play();
+        overlay.style.pointerEvents = 'none';
+        overlay.style.cursor = '';
+      });
+      player.on('pause', function () {
+        overlay.style.pointerEvents = '';
+        overlay.style.cursor = 'none';
+      });
+      player.on('ended', function () {
+        overlay.style.pointerEvents = '';
+        overlay.style.cursor = 'none';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = [...document.querySelectorAll('.reveal')];
+    const forceShow = el => { el.style.transition='none'; el.style.opacity='1'; el.style.transform='none'; };
+    reveals.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.95 && r.bottom > 0) forceShow(el);
+    });
+    if ('IntersectionObserver' in window){
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(el => { if (el.style.opacity !== '1') io.observe(el); });
+    }
+    setTimeout(() => {
+      const s = document.createElement('style');
+      s.textContent = '.reveal{opacity:1!important;transform:none!important;transition:none!important;}';
+      document.head.appendChild(s);
+    }, 1000);
+  </script>
+</body>
+</html>
